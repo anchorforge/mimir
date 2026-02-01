@@ -16,6 +16,9 @@ spec:
   {{- if semverCompare ">= 1.22-0" (include "mimir.kubeVersion" .) }}
   internalTrafficPolicy: {{ .Values.overrides_exporter.service.internalTrafficPolicy }}
   {{- end }}
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" .)) .Values.overrides_exporter.service.trafficDistribution }}
+  trafficDistribution: {{ .Values.overrides_exporter.service.trafficDistribution }}
+  {{- end }}
   ports:
     - port: {{ include "mimir.serverHttpListenPort" .}}
       protocol: TCP

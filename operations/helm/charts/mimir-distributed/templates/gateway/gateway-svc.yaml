@@ -16,6 +16,9 @@ spec:
   {{- if semverCompare ">= 1.22-0" (include "mimir.kubeVersion" .) }}
   internalTrafficPolicy: {{ .Values.gateway.service.internalTrafficPolicy }}
   {{- end }}
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" .)) .Values.gateway.service.trafficDistribution }}
+  trafficDistribution: {{ .Values.gateway.service.trafficDistribution }}
+  {{- end }}
   {{- with .Values.gateway.service.clusterIP }}
   clusterIP: {{ . }}
   {{- end }}

@@ -15,7 +15,10 @@ spec:
   type: {{ .Values.querier.service.type }}
   {{- if semverCompare ">= 1.22-0" (include "mimir.kubeVersion" .) }}
   internalTrafficPolicy: {{ .Values.querier.service.internalTrafficPolicy }}
-  {{- end}}
+  {{- end }}
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" .)) .Values.querier.service.trafficDistribution }}
+  trafficDistribution: {{ .Values.querier.service.trafficDistribution }}
+  {{- end }}
   ports:
     - port: {{ include "mimir.serverHttpListenPort" .}}
       protocol: TCP

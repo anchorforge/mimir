@@ -29,6 +29,8 @@ Entries should include a reference to the Pull Request that introduced the chang
 
 ## main / unreleased
 
+* [ENHANCEMENT] Add support for setting `trafficDistribution` on Kubernetes Services (requires Kubernetes 1.31+). This enables zone-aware or node-aware traffic routing preferences.
+
 ## 5.8.0
 
 * [CHANGE] KEDA Autoscaling: Changed toPromQLLabelSelector from object to list of strings, adding support for all PromQL operators. #10945
