@@ -16,6 +16,9 @@ metadata:
 spec:
   type: ClusterIP
   clusterIP: None
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" .)) .Values.alertmanager.service.trafficDistribution }}
+  trafficDistribution: {{ .Values.alertmanager.service.trafficDistribution }}
+  {{- end }}
   publishNotReadyAddresses: true
   ports:
     - port: {{ include "mimir.serverHttpListenPort" . }}

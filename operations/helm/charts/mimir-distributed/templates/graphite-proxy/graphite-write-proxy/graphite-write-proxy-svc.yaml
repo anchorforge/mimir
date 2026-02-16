@@ -13,6 +13,9 @@ metadata:
   namespace: {{ .Release.Namespace | quote }}
 spec:
   type: ClusterIP
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" .)) .Values.graphite.write_proxy.service.trafficDistribution }}
+  trafficDistribution: {{ .Values.graphite.write_proxy.service.trafficDistribution }}
+  {{- end }}
   ports:
     - port: {{ include "mimir.serverHttpListenPort" . }}
       protocol: TCP

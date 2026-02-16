@@ -19,6 +19,9 @@ metadata:
 spec:
   type: ClusterIP
   clusterIP: None
+  {{- if and (semverCompare ">= 1.31-0" (include "mimir.kubeVersion" $.ctx)) .service.trafficDistribution }}
+  trafficDistribution: {{ .service.trafficDistribution }}
+  {{- end }}
   ports:
     - name: memcached-client
       port: {{ .port }}

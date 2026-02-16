@@ -29,7 +29,7 @@ Entries should include a reference to the Pull Request that introduced the chang
 
 ## main / unreleased
 
-* [ENHANCEMENT] Add support for setting `trafficDistribution` on Kubernetes Services (requires Kubernetes 1.31+). This enables zone-aware or node-aware traffic routing preferences.
+* [ENHANCEMENT] Enable `trafficDistribution: PreferSameZone` by default on all chart Services (including headless and cache Services) for Kubernetes 1.31+, while keeping the value configurable per service.
 
 ## 5.8.0
 
